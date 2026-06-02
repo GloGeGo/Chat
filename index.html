@@ -1,2404 +1,318 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saçma Sapan Mesajlaşma - Uzun ve Dallı Sürüm</title>
-<style>
-    :root {
-        --bg: #121212;
-        --panel: #1e1e1e;
-        --panel2: #262626;
-        --text: #ffffff;
-        --accent: #00ffcc;
-        --accent2: #ff0055;
-        --muted: #9aa0a6;
-        --border: #333;
-    }
-    * { box-sizing: border-box; }
-    body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-    }
-    #app {
-        width: 100%;
-        max-width: 460px;
-        height: 92vh;
-        background: var(--panel);
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 12px 35px rgba(0,0,0,0.45);
-        display: flex;
-        flex-direction: column;
-    }
-    .screen {
-        display: none;
-        flex: 1;
-        flex-direction: column;
-        padding: 18px;
-        min-height: 0;
-    }
-    .active { display: flex; }
-    .title {
-        margin: 8px 0 14px;
-        text-align: center;
-        color: var(--accent);
-        font-size: 1.45rem;
-        font-weight: 800;
-    }
-    .subtle {
-        color: var(--muted);
-        text-align: center;
-        margin-top: -6px;
-        margin-bottom: 8px;
-        font-size: 0.95rem;
-    }
-    input {
-        width: 100%;
-        padding: 14px 16px;
-        border: none;
-        border-radius: 12px;
-        background: #fff;
-        color: #111;
-        font-size: 16px;
-        outline: none;
-    }
-    button {
-        width: 100%;
-        border: none;
-        border-radius: 12px;
-        padding: 14px 16px;
-        font-size: 16px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.18s ease;
-    }
-    button:hover { transform: scale(0.99); }
-    .btn-main { background: var(--accent); color: #111; }
-    .btn-char { background: var(--accent2); color: #fff; }
-    .btn-dark { background: #303030; color: #fff; }
-    .stack { display: flex; flex-direction: column; gap: 10px; }
-    #chat-header {
-        padding: 10px 12px 12px;
-        margin-bottom: 10px;
-        border-bottom: 1px solid var(--border);
-        text-align: center;
-        color: var(--accent);
-        font-weight: 800;
-    }
-    #chat-history {
-        flex: 1;
-        min-height: 0;
-        overflow-y: auto;
-        padding: 8px 6px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        scroll-behavior: smooth;
-    }
-    .message {
-        max-width: 82%;
-        padding: 13px 14px;
-        border-radius: 16px;
-        line-height: 1.45;
-        word-break: break-word;
-        white-space: pre-wrap;
-    }
-    .npc {
-        align-self: flex-start;
-        background: var(--panel2);
-        color: var(--accent);
-        border-bottom-left-radius: 4px;
-    }
-    .player {
-        align-self: flex-end;
-        background: var(--accent);
-        color: #111;
-        border-bottom-right-radius: 4px;
-    }
-    #bottom-panel {
-        border-top: 1px solid var(--border);
-        background: #181818;
-        padding: 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-    #options {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        max-height: 32vh;
-        overflow-y: auto;
-        padding-right: 4px;
-    }
-    #menu-bar {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-    .tiny {
-        font-size: 12px;
-        color: var(--muted);
-        text-align: center;
-        margin-top: -2px;
-    }
-    .char-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 8px;
-    }
-    .pill {
-        display: inline-block;
-        background: #2a2a2a;
-        color: var(--muted);
-        padding: 6px 10px;
-        border-radius: 999px;
-        font-size: 12px;
-        margin: 4px auto 0;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Play - Robux Mağazası</title>
+    <style>
+        /* Temel Ayarlar ve Arayüz Tasarımı */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f0f13;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00b0f0;
+            text-shadow: 0 0 10px rgba(0, 176, 240, 0.5);
+        }
+
+        /* Paket Kartları (Grid Sistemi) */
+        .store-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 30px;
+        }
+
+        .package-card {
+            background: linear-gradient(145deg, #1c1c24, #23232c);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 2px solid transparent;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            border-color: #00b0f0;
+        }
+
+        .robux-amount {
+            font-size: 28px;
+            font-weight: 900;
+            margin: 10px 0;
+            color: #fff;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #aaaaaa;
+            margin-bottom: 20px;
+        }
+
+        .buy-btn {
+            background: #00b0f0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: #008bc2;
+        }
+
+        /* Modal (Ödeme Ekranı) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: #1e1e26;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .modal-title {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .payment-card {
+            background: #2a2a35;
+            border: 1px solid #3f3f4e;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .payment-card:hover {
+            background: #363644;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .card-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            background: transparent;
+            color: #ff4d4d;
+            border: 1px solid #ff4d4d;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 77, 77, 0.1);
+        }
+
+        /* Babadan Gelen Mesaj (WhatsApp/iMessage Stili) */
+        .phone-message {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #25D366;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2000;
+            transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 90%;
+            max-width: 450px;
+        }
+
+        .phone-message.show {
+            top: 20px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: #128C7E;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .message-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+        }
+        
+        .message-content p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
-<div id="app">
-    <div id="login-screen" class="screen active">
-        <div class="title">Sisteme Giriş</div>
-        <div class="subtle">Kısa, komik ve saçma konuşmalar için giriş yap</div>
-        <input id="username" type="text" placeholder="Kullanıcı adını yaz">
-        <div style="height:10px"></div>
-        <button class="btn-main" onclick="login()">Bağlan</button>
-        <div class="pill">Mesajlar otomatik alta iner</div>
-    </div>
 
-    <div id="select-screen" class="screen">
-        <div class="title">Kiminle Yazışacaksın?</div>
-        <div class="subtle">Her karakterin kendi deliliği var</div>
-        <div class="char-list">
-            <button class="btn-char" onclick="startChat('ahmet')">🐄 Möö Leyen Ahmet</button>
-            <button class="btn-char" onclick="startChat('dayi')">💨 Osuran Dayı</button>
-            <button class="btn-char" onclick="startChat('mahmut')">🍞 Tost Makinesi Mahmut</button>
+    <h1>💰 Robux Mağazası</h1>
+    
+    <!-- Paketlerin Listelendiği Grid -->
+    <div class="store-container">
+        <div class="package-card">
+            <div class="robux-amount">400 R$</div>
+            <div class="price">199.99 TL</div>
+            <button class="buy-btn" onclick="openPaymentModal(199.99)">Satın Al</button>
+        </div>
+        <div class="package-card">
+            <div class="robux-amount">800 R$</div>
+            <div class="price">399.99 TL</div>
+            <button class="buy-btn" onclick="openPaymentModal(399.99)">Satın Al</button>
+        </div>
+        <div class="package-card">
+            <div class="robux-amount">1700 R$</div>
+            <div class="price">849.99 TL</div>
+            <button class="buy-btn" onclick="openPaymentModal(849.99)">Satın Al</button>
+        </div>
+        <div class="package-card">
+            <div class="robux-amount">4500 R$</div>
+            <div class="price">2249.99 TL</div>
+            <button class="buy-btn" onclick="openPaymentModal(2249.99)">Satın Al</button>
         </div>
     </div>
 
-    <div id="chat-screen" class="screen">
-        <div id="chat-header"></div>
-        <div id="chat-history"></div>
-        <div id="bottom-panel">
-            <div id="options"></div>
-            <div id="menu-bar">
-                <button class="btn-dark" onclick="backToMenu()">Ana menüye dön</button>
+    <!-- Ödeme Yöntemi Seçme Ekranı -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-box">
+            <h2 class="modal-title">Ödeme Yöntemi Seçin</h2>
+            <p id="amountText" style="color: #aaa; margin-bottom: 20px;"></p>
+            
+            <div class="payment-card" onclick="processPayment('own')">
+                <span class="card-icon">💳</span>
+                <span class="card-name">Senin Kartın (Papara)</span>
             </div>
+            
+            <div class="payment-card" style="border-color: #ffd700;" onclick="processPayment('dad')">
+                <span class="card-icon">💳</span>
+                <span class="card-name" style="color: #ffd700;">Babanın Kartı (Limit Yok)</span>
+            </div>
+            
+            <button class="close-btn" onclick="closePaymentModal()">İptal Et</button>
         </div>
     </div>
-</div>
 
-<script>
-const storyData = {
-  "ahmet": {
-    "name": "Möö Leyen Ahmet",
-    "nodes": {
-      "1": {
-        "text": "MÖÖ! {user}, çimenlerin üstünde bugün resmen festival var.",
-        "choices": [
-          {
-            "text": "Çimen raporunu mühürle, ben de onay vereyim.",
-            "next": 2
-          },
-          {
-            "text": "Sütü sallayıp köpük dansı yaptır.",
-            "next": 3
-          },
-          {
-            "text": "Möö bozuk para gibi havaya saç.",
-            "next": 4
-          }
-        ]
-      },
-      "2": {
-        "text": "Möö! {user}, süt kovası bana gizli bir plan anlatıyor gibi.",
-        "choices": [
-          {
-            "text": "Süt kovasına güneş gözlüğü takıp poz ver.",
-            "next": 3
-          },
-          {
-            "text": "Gizli otlak haritası çiz.",
-            "next": 4
-          },
-          {
-            "text": "Süt kovasını müze parçası gibi koru.",
-            "next": 5
-          }
-        ]
-      },
-      "3": {
-        "text": "MÖÖÖ! {user}, ahır kapısı rüzgârla tartışmaya başladı.",
-        "choices": [
-          {
-            "text": "Ahır kapısına 'özel toplantı' yaz, sonra gir.",
-            "next": 4
-          },
-          {
-            "text": "Möö yemin töreni başlat.",
-            "next": 5
-          },
-          {
-            "text": "Ahır kapısını kapatıp gizem yaz.",
-            "next": 6
-          }
-        ]
-      },
-      "4": {
-        "text": "Möö! {user}, benim boynuzlar bugün ekstra ciddi.",
-        "choices": [
-          {
-            "text": "Boynuzlarıma mini bir rozet tak, protokol başlasın.",
-            "next": 5
-          },
-          {
-            "text": "Saman balyasını müdür yap.",
-            "next": 6
-          },
-          {
-            "text": "Boynuzlara bant değil, ışık tak.",
-            "next": 7
-          }
-        ]
-      },
-      "5": {
-        "text": "MÖÖ! {user}, çan sesi ritim tutup dans ediyor.",
-        "choices": [
-          {
-            "text": "Çan ritmini aç, ben de eşlik edeyim.",
-            "next": 6
-          },
-          {
-            "text": "Çanlara bakıp vahşi bir dans kur.",
-            "next": 7
-          },
-          {
-            "text": "Çan ritmini duyunca yavaşla.",
-            "next": 8
-          }
-        ]
-      },
-      "6": {
-        "text": "Möö! {user}, otlar o kadar yeşil ki şüpheleniyorum.",
-        "choices": [
-          {
-            "text": "Otları derecelendir, ben de puan vereyim.",
-            "next": 7
-          },
-          {
-            "text": "Otları tek tek isimlendir.",
-            "next": 8
-          },
-          {
-            "text": "Otları sayıp matematik yap.",
-            "next": 9
-          }
-        ]
-      },
-      "7": {
-        "text": "MÖÖÖ! {user}, saman balyası benden imza istedi.",
-        "choices": [
-          {
-            "text": "Saman balyasına selam ver, sonra onu onurlandır.",
-            "next": 8
-          },
-          {
-            "text": "Süt kovasını roket san.",
-            "next": 9
-          },
-          {
-            "text": "Saman balyasına şiir oku.",
-            "next": 10
-          }
-        ]
-      },
-      "8": {
-        "text": "Möö! {user}, inek dedikoduları köye yayılmış.",
-        "choices": [
-          {
-            "text": "Dedikoduyu sürüye değil, doğrudan çime anlat.",
-            "next": 9
-          },
-          {
-            "text": "Dedikoduya çim filtresi tak.",
-            "next": 10
-          },
-          {
-            "text": "Dedikoduyu abartmadan yay.",
-            "next": 11
-          }
-        ]
-      },
-      "9": {
-        "text": "MÖÖ! {user}, çimenler bana 'tek kelime söyle' dedi.",
-        "choices": [
-          {
-            "text": "Çimenlere mikrofon tut, biraz röportaj yap.",
-            "next": 10
-          },
-          {
-            "text": "Mikrofonu çiğneme, sadece tut.",
-            "next": 11
-          },
-          {
-            "text": "Çimenlere soru sor, cevabı bekle.",
-            "next": 12
-          }
-        ]
-      },
-      "10": {
-        "text": "Möö! {user}, süt köpüğü bana kahramanmışım gibi bakıyor.",
-        "choices": [
-          {
-            "text": "Süt köpüğünü şarkı yarışmasına sok.",
-            "next": 11
-          },
-          {
-            "text": "Şarkıyı değil, möö bozanı yükselt.",
-            "next": 12
-          },
-          {
-            "text": "Köpüğe rozet yerine taç koy.",
-            "next": 13
-          }
-        ]
-      },
-      "11": {
-        "text": "MÖÖÖ! {user}, ahırın içinde mini bir senfoni var.",
-        "choices": [
-          {
-            "text": "Ahırda sessiz devrim ilan et.",
-            "next": 12
-          },
-          {
-            "text": "Devrimi çorba gibi karıştır.",
-            "next": 13
-          },
-          {
-            "text": "Sessiz devrimi bir tık daha sessiz yap.",
-            "next": 14
-          }
-        ]
-      },
-      "12": {
-        "text": "Möö! {user}, kuyruk sallama rekoru kırmak üzereyim.",
-        "choices": [
-          {
-            "text": "Kuyruk sallama yarışına hakem ol.",
-            "next": 13
-          },
-          {
-            "text": "Kuyruk sallamayı olimpiyat yap.",
-            "next": 14
-          },
-          {
-            "text": "Kuyruk yarışını iki tur uzat.",
-            "next": 15
-          }
-        ]
-      },
-      "13": {
-        "text": "MÖÖ! {user}, çimenler resmen ısrarla beni çağırıyor.",
-        "choices": [
-          {
-            "text": "Otları sıraya dizip resmi tören başlat.",
-            "next": 14
-          },
-          {
-            "text": "Resmî töreni çimen üstünde düzenle.",
-            "next": 15
-          },
-          {
-            "text": "Törenin sonunda möö anonsu ver.",
-            "next": 16
-          }
-        ]
-      },
-      "14": {
-        "text": "Möö! {user}, gölge bile bana 'otur' diyor.",
-        "choices": [
-          {
-            "text": "Gölgeye 'sen de inek misin' diye sor.",
-            "next": 15
-          },
-          {
-            "text": "Gölgeyle münazara yap.",
-            "next": 16
-          },
-          {
-            "text": "Gölgeye çay ikram et.",
-            "next": 17
-          }
-        ]
-      },
-      "15": {
-        "text": "MÖÖÖ! {user}, süt kabı benden yardım ister gibi titredi.",
-        "choices": [
-          {
-            "text": "Süt kabına resmî dilekçe yaz.",
-            "next": 16
-          },
-          {
-            "text": "Dilekçeyi süt köpüğüyle mühürle.",
-            "next": 17
-          },
-          {
-            "text": "Dilekçeyi rüzgâra teslim et.",
-            "next": 18
-          }
-        ]
-      },
-      "16": {
-        "text": "Möö! {user}, bugün otlakta çok büyük bir komplo var.",
-        "choices": [
-          {
-            "text": "Otlakta komplo varsa ben de içindeyim.",
-            "next": 17
-          },
-          {
-            "text": "Komplonun merkezine peynir koy.",
-            "next": 18
-          },
-          {
-            "text": "Komployu peynir kokusuyla çöz.",
-            "next": 19
-          }
-        ]
-      },
-      "17": {
-        "text": "MÖÖ! {user}, inek kulübü beni toplantıya çağırdı.",
-        "choices": [
-          {
-            "text": "İnek kulübü için giriş kartı bas.",
-            "next": 18
-          },
-          {
-            "text": "Giriş kartını buza bas.",
-            "next": 19
-          },
-          {
-            "text": "Kartı kapıdan önce kendine göster.",
-            "next": 20
-          }
-        ]
-      },
-      "18": {
-        "text": "Möö! {user}, çanları takıp sahneye çıkacağım sanki.",
-        "choices": [
-          {
-            "text": "Çanları takıp maç anlatıcısı ol.",
-            "next": 19
-          },
-          {
-            "text": "Maç anlatırken kendi kendine tezahürat yap.",
-            "next": 20
-          },
-          {
-            "text": "Hakem olacaksan ciddi ol ama çok değil.",
-            "next": 21
-          }
-        ]
-      },
-      "19": {
-        "text": "MÖÖÖ! {user}, çimlerin arasında bir gizem çözüldü.",
-        "choices": [
-          {
-            "text": "Çim gizemini büyüteçle incele.",
-            "next": 20
-          },
-          {
-            "text": "Mikroskobu ters tutup bak.",
-            "next": 21
-          },
-          {
-            "text": "Büyüteci çime değil, düşünceye tut.",
-            "next": 22
-          }
-        ]
-      },
-      "20": {
-        "text": "Möö! {user}, rüzgâr bile 'möö' diye geçiyor.",
-        "choices": [
-          {
-            "text": "Rüzgâra möö dersi ver.",
-            "next": 21
-          },
-          {
-            "text": "Rüzgârı alkışla, sonra sessizleş.",
-            "next": 22
-          },
-          {
-            "text": "Rüzgâra ders verirken mola ver.",
-            "next": 23
-          }
-        ]
-      },
-      "21": {
-        "text": "MÖÖ! {user}, boynuzlarım anten gibi sinyal arıyor.",
-        "choices": [
-          {
-            "text": "Boynuz antenlerini kalibre et.",
-            "next": 22
-          },
-          {
-            "text": "Sinyal yoksa boynuzları parlat.",
-            "next": 23
-          },
-          {
-            "text": "Antenleri değil, mood'u kalibre et.",
-            "next": 24
-          }
-        ]
-      },
-      "22": {
-        "text": "Möö! {user}, bu süt hikâyesi çok ciddileşti.",
-        "choices": [
-          {
-            "text": "Süt hikâyesini üç perdelik tiyatro yap.",
-            "next": 23
-          },
-          {
-            "text": "Tiyatroda finali çimlerle değiştir.",
-            "next": 24
-          },
-          {
-            "text": "Tiyatroyu kahkaha ile kapat.",
-            "next": 25
-          }
-        ]
-      },
-      "23": {
-        "text": "MÖÖÖ! {user}, otlakta anons yapan biri var galiba.",
-        "choices": [
-          {
-            "text": "Anonsçuyu çimenlerden ayır, yoksa kıskanır.",
-            "next": 24
-          },
-          {
-            "text": "Anonsçunun sesini kibarca kapat.",
-            "next": 25
-          },
-          {
-            "text": "Anonsu yapıp saklan.",
-            "next": 26
-          }
-        ]
-      },
-      "24": {
-        "text": "Möö! {user}, şu çimenlere bakınca içim rahatlıyor.",
-        "choices": [
-          {
-            "text": "Çimenlere teşekkür konuşması yap.",
-            "next": 25
-          },
-          {
-            "text": "Teşekkür konuşmasını ezberden değil, mööden yap.",
-            "next": 26
-          },
-          {
-            "text": "Konuşmayı bir çimle bitir.",
-            "next": 27
-          }
-        ]
-      },
-      "25": {
-        "text": "MÖÖ! {user}, bugün ahırın havası aşırı dramatik.",
-        "choices": [
-          {
-            "text": "Ahırın dramını yazıp duvara as.",
-            "next": 26
-          },
-          {
-            "text": "Dramayı azaltmak yerine sürüye dağıt.",
-            "next": 27
-          },
-          {
-            "text": "Dramayı dramatik biçimde azalt.",
-            "next": 28
-          }
-        ]
-      },
-      "26": {
-        "text": "Möö! {user}, ben şimdi ciddiyim ama çok da değil.",
-        "choices": [
-          {
-            "text": "Ciddiyeti biraz azalt, saçmalığı artır.",
-            "next": 27
-          },
-          {
-            "text": "Saçmalığı artır, ama düzgün artır.",
-            "next": 28
-          },
-          {
-            "text": "Saçmalığın başkanı seçil.",
-            "next": 29
-          }
-        ]
-      },
-      "27": {
-        "text": "MÖÖÖ! {user}, sürü beni kaptan seçmek istiyor.",
-        "choices": [
-          {
-            "text": "Sürüye kaptanlık sertifikası göster.",
-            "next": 28
-          },
-          {
-            "text": "Kaptanlık sertifikasına çamur damlat.",
-            "next": 29
-          },
-          {
-            "text": "Sertifikayı çerçevelet.",
-            "next": 30
-          }
-        ]
-      },
-      "28": {
-        "text": "Möö! {user}, süt köpüğüyle göz göze geldik.",
-        "choices": [
-          {
-            "text": "Süt köpüğüne nabız ölç.",
-            "next": 29
-          },
-          {
-            "text": "Nabzı değil, ritmi say.",
-            "next": 30
-          },
-          {
-            "text": "Ritmi kalbinden değil, çandan al.",
-            "next": 31
-          }
-        ]
-      },
-      "29": {
-        "text": "MÖÖ! {user}, çan sesiyle rap atmak istiyorum.",
-        "choices": [
-          {
-            "text": "Möö rapini sahne ışığıyla söyle.",
-            "next": 30
-          },
-          {
-            "text": "Işığı sütle parlat.",
-            "next": 31
-          },
-          {
-            "text": "Işığı aç, sonra göz kırp.",
-            "next": 32
-          }
-        ]
-      },
-      "30": {
-        "text": "Möö! {user}, otlar bana yol veriyor gibi.",
-        "choices": [
-          {
-            "text": "Yola değil, çimlere imza at.",
-            "next": 31
-          },
-          {
-            "text": "İmza yerine küçük ot çiz.",
-            "next": 32
-          },
-          {
-            "text": "İmza yerine küçük bir möö bırak.",
-            "next": 33
-          }
-        ]
-      },
-      "31": {
-        "text": "MÖÖÖ! {user}, dün geceki ay bile çimen arıyordu.",
-        "choices": [
-          {
-            "text": "Aya 'ot yok' diye mesaj gönder.",
-            "next": 32
-          },
-          {
-            "text": "Aya mektup değil, çim gönder.",
-            "next": 33
-          },
-          {
-            "text": "Mesajı aya değil, ahıra gönder.",
-            "next": 34
-          }
-        ]
-      },
-      "32": {
-        "text": "Möö! {user}, inek dedikodusu bugün çok sıcak.",
-        "choices": [
-          {
-            "text": "Sıcak dedikoduyu bir bardak sütle soğut.",
-            "next": 33
-          },
-          {
-            "text": "Soğutmayı keçiye bırak.",
-            "next": 34
-          },
-          {
-            "text": "Soğuk çorbayı asla deneme.",
-            "next": 35
-          }
-        ]
-      },
-      "33": {
-        "text": "MÖÖ! {user}, ben bu sahnede başrol gibiyim.",
-        "choices": [
-          {
-            "text": "Başrole yakışır bir reverans yap.",
-            "next": 34
-          },
-          {
-            "text": "Reverans yapıp iki adım geri kaç.",
-            "next": 35
-          },
-          {
-            "text": "Reveransı tezahürata bağla.",
-            "next": 36
-          }
-        ]
-      },
-      "34": {
-        "text": "Möö! {user}, samanlıkta kaybolmuş bir komedi var.",
-        "choices": [
-          {
-            "text": "Samanlıktaki komediyi alkışla.",
-            "next": 35
-          },
-          {
-            "text": "Komediyi gülmeden izle.",
-            "next": 36
-          },
-          {
-            "text": "Komediyi final sahnesine sakla.",
-            "next": 37
-          }
-        ]
-      },
-      "35": {
-        "text": "MÖÖÖ! {user}, bana bir çim uzat da meseleyi çözelim.",
-        "choices": [
-          {
-            "text": "Bir çim ver, gerisini ben hallederim.",
-            "next": 36
-          },
-          {
-            "text": "Gerisini ben değil, çimen halletsin.",
-            "next": 37
-          },
-          {
-            "text": "Çimenin geri kalanına da selam yolla.",
-            "next": 38
-          }
-        ]
-      },
-      "36": {
-        "text": "Möö! {user}, bugün möö enerjim tavanda.",
-        "choices": [
-          {
-            "text": "Enerjiyi tavandan alıp çime çevir.",
-            "next": 37
-          },
-          {
-            "text": "Enerjiyi kovaya koy, kapağını kapat.",
-            "next": 38
-          },
-          {
-            "text": "Kovayı eline alıp tribüne çık.",
-            "next": 39
-          }
-        ]
-      },
-      "37": {
-        "text": "MÖÖ! {user}, sütüm değil ama özgüvenim taştı.",
-        "choices": [
-          {
-            "text": "Özgüven taşmışsa kovaya geri dök.",
-            "next": 38
-          },
-          {
-            "text": "Özgüveni balyaya bağla.",
-            "next": 39
-          },
-          {
-            "text": "Balyaya özgüven aşıla.",
-            "next": 40
-          }
-        ]
-      },
-      "38": {
-        "text": "Möö! {user}, ahır kapısı bile alkışlıyor sanki.",
-        "choices": [
-          {
-            "text": "Ahır kapısına tezahürat yaz.",
-            "next": 39
-          },
-          {
-            "text": "Tezahüratın sesini test et.",
-            "next": 40
-          },
-          {
-            "text": "Tezahüratı kıs, alkışı uzat.",
-            "next": 1
-          }
-        ]
-      },
-      "39": {
-        "text": "MÖÖÖ! {user}, çimenlere 'neden beni seçtiniz' dedim.",
-        "choices": [
-          {
-            "text": "Çimenlere son kez fan toplantısı aç.",
-            "next": 40
-          },
-          {
-            "text": "Fan toplantısına oturma düzeni kur.",
-            "next": 1
-          },
-          {
-            "text": "Fan toplantısını çay saati yap.",
-            "next": 2
-          }
-        ]
-      },
-      "40": {
-        "text": "Möö! {user}, finalde biraz daha saçmalayacağız.",
-        "choices": [
-          {
-            "text": "Finale möö efekti ekle.",
-            "next": "end_1"
-          },
-          {
-            "text": "Finali biraz daha mööle.",
-            "next": 2
-          },
-          {
-            "text": "Saçmalığı final müziği gibi çal.",
-            "next": 3
-          }
-        ]
-      },
-      "end_1": {
-        "text": "SONUÇ: Ahmet seni sürünün onur üyesi ilan etti, artık çimen diplomalı birisin.",
-        "choices": []
-      },
-      "end_2": {
-        "text": "SONUÇ: Süt kovası başkan oldu, Ahmet de ona danışmanlık yapıyor.",
-        "choices": []
-      },
-      "end_3": {
-        "text": "SONUÇ: Çanlar senin için çaldı, köyde mini bir möö festivali başladı.",
-        "choices": []
-      },
-      "end_4": {
-        "text": "SONUÇ: Ahmet seni resmi otlak sözcüsü yaptı; herkes senden çim haberi bekliyor.",
-        "choices": []
-      }
-    }
-  },
-  "dayi": {
-    "name": "Osuran Dayı",
-    "nodes": {
-      "1": {
-        "text": "Pırrrt... {user} yeğenim geldin mi? Bu evde hava biraz kıymetli.",
-        "choices": [
-          {
-            "text": "Oturmayı bırak, gaz gündemini aç.",
-            "next": 2
-          },
-          {
-            "text": "Kuru fasulyeyi savunma bakanlığına al.",
-            "next": 3
-          },
-          {
-            "text": "Neden osuramayım, ben de insanım yeğen.",
-            "next": 4
-          }
-        ]
-      },
-      "2": {
-        "text": "*Pıt* {user}, hoş geldin. Bugün menüde fasulye ve gurur var.",
-        "choices": [
-          {
-            "text": "Çayı koy, yanında iki kat ciddiyet getir.",
-            "next": 3
-          },
-          {
-            "text": "Çakmak değil, çay kaşığı kullan.",
-            "next": 4
-          },
-          {
-            "text": "Osurmak yasaksa kanunu kim yazmış?",
-            "next": 5
-          }
-        ]
-      },
-      "3": {
-        "text": "Ooo {user}, OSSURURSAM İNSANLIK ÇÖKER LAN!.",
-        "choices": [
-          {
-            "text": "Sandalyeyi değil, olayı sorgula.",
-            "next": 4
-          },
-          {
-            "text": "Ses dalgasına nota ver.",
-            "next": 5
-          },
-          {
-            "text": "Bu ses deneysel, alış.",
-            "next": 6
-          }
-        ]
-      },
-      "4": {
-        "text": "{user} yeğenim, burası rüzgâr değil karakter üretiyor.",
-        "choices": [
-          {
-            "text": "Evdeki rüzgâr haritasını çiz.",
-            "next": 5
-          },
-          {
-            "text": "Cereyanı komşuya değil, haritaya söyle.",
-            "next": 6
-          },
-          {
-            "text": "Bunu mizah kurumu onayladı.",
-            "next": 7
-          }
-        ]
-      },
-      "5": {
-        "text": "*PRRRT* Selam {user}, sandalyenin bile şikâyeti var.",
-        "choices": [
-          {
-            "text": "Koltuğu şikâyet et, ben de imzalayayım.",
-            "next": 6
-          },
-          {
-            "text": "Evde hava trafiği kur.",
-            "next": 7
-          },
-          {
-            "text": "Evdeki hava ile sözleşmem var.",
-            "next": 8
-          }
-        ]
-      },
-      "6": {
-        "text": "Bak {user}, ben yanlış değilim; sadece iç sistem güncelleme yaptı.",
-        "choices": [
-          {
-            "text": "Mide güncellemesini kontrol et.",
-            "next": 7
-          },
-          {
-            "text": "Mideyle röportaj yap.",
-            "next": 8
-          },
-          {
-            "text": "Kısık sesli bir pırt daha ekle.",
-            "next": 9
-          }
-        ]
-      },
-      "7": {
-        "text": "{user} gel, çok konuşma; önce havayı ölçelim.",
-        "choices": [
-          {
-            "text": "Havayı ölç, sonra rapor hazırla.",
-            "next": 8
-          },
-          {
-            "text": "Gündemi radyoya çıkar.",
-            "next": 9
-          },
-          {
-            "text": "Fasulye kendi yolunu seçti.",
-            "next": 10
-          }
-        ]
-      },
-      "8": {
-        "text": "Yeğen {user}, bu evde küçük bir doğa olayı yaşandı.",
-        "choices": [
-          {
-            "text": "Doğal olayı haber bültenine çevir.",
-            "next": 9
-          },
-          {
-            "text": "Doğal olayı belgeye çevir.",
-            "next": 10
-          },
-          {
-            "text": "Dayı hazretleri resmi geçit yapıyor.",
-            "next": 11
-          }
-        ]
-      },
-      "9": {
-        "text": "*Pıırt* {user}, çay koyduk ama olay çoktan başladı.",
-        "choices": [
-          {
-            "text": "Çayla birlikte küçük bir uyarı tabelası as.",
-            "next": 10
-          },
-          {
-            "text": "Çayı koy, ama kapağı sıkı tut.",
-            "next": 11
-          },
-          {
-            "text": "Komşulara değil evrene duyur.",
-            "next": 12
-          }
-        ]
-      },
-      "10": {
-        "text": "Aha {user}, oturdun mu? Koltuk da tepki verdi.",
-        "choices": [
-          {
-            "text": "Koltukla göz göze gel, sonra geri çekil.",
-            "next": 11
-          },
-          {
-            "text": "Koltuğa mazeret sun.",
-            "next": 12
-          },
-          {
-            "text": "Gaz değil, karakter çıkışı.",
-            "next": 13
-          }
-        ]
-      },
-      "11": {
-        "text": "Yeğen {user}, bugün sessizlik biraz pahalı.",
-        "choices": [
-          {
-            "text": "Sessizliği faizle geri al.",
-            "next": 12
-          },
-          {
-            "text": "Enerjiyi ölçüp etiketle.",
-            "next": 13
-          },
-          {
-            "text": "Sandalyeye saygı, ama mesafe önemli.",
-            "next": 14
-          }
-        ]
-      },
-      "12": {
-        "text": "*PRRRT* {user}, bu ses sanat mı yoksa savunma mı tartışılır.",
-        "choices": [
-          {
-            "text": "Sanatı alkışla, sonra su iç.",
-            "next": 13
-          },
-          {
-            "text": "Sanatı resmi evrak yap.",
-            "next": 14
-          },
-          {
-            "text": "Gülüyorsan doğru yoldayız.",
-            "next": 15
-          }
-        ]
-      },
-      "13": {
-        "text": "Bak {user}, ben kötü değilim; gazım bazen dramaturji yapıyor.",
-        "choices": [
-          {
-            "text": "Dramayı bırak, pratik çözüm bul.",
-            "next": 14
-          },
-          {
-            "text": "Pratik çözüm diye fasulye ekle.",
-            "next": 15
-          },
-          {
-            "text": "Mide konferansı biraz uzadı.",
-            "next": 16
-          }
-        ]
-      },
-      "14": {
-        "text": "{user}, kapı açıldıysa geçmiş olsun, hava değişti.",
-        "choices": [
-          {
-            "text": "Kapıya hava geçirmez not bırak.",
-            "next": 15
-          },
-          {
-            "text": "Kapıya 'açmayın' yerine 'geliş var' yaz.",
-            "next": 16
-          },
-          {
-            "text": "Bu evde hava serbest piyasa.",
-            "next": 17
-          }
-        ]
-      },
-      "15": {
-        "text": "Yeğen, bu evde kural basit: fazla ciddiyet yasak.",
-        "choices": [
-          {
-            "text": "Kuralı değil, ritmi takip et.",
-            "next": 16
-          },
-          {
-            "text": "Ritmi yakala, sonra bırak.",
-            "next": 17
-          },
-          {
-            "text": "Akraba usulü bilimsel deneme.",
-            "next": 18
-          }
-        ]
-      },
-      "16": {
-        "text": "*Pıt* {user}, yeni bir akraba sesi daha var mı?",
-        "choices": [
-          {
-            "text": "Sesi arşivle, gerekirse müzeye ver.",
-            "next": 17
-          },
-          {
-            "text": "Müzeye sadece sesi gönder.",
-            "next": 18
-          },
-          {
-            "text": "Kahkaha efekti ücretsizdir.",
-            "next": 19
-          }
-        ]
-      },
-      "17": {
-        "text": "Otur {user}, ama sandalyeye güvenme.",
-        "choices": [
-          {
-            "text": "Sandalyeye güvenlik kemeri tak.",
-            "next": 18
-          },
-          {
-            "text": "Güvenlik kemeri yetmez, yastık da lazım.",
-            "next": 19
-          },
-          {
-            "text": "Bunu not al, gelecek lazım olur.",
-            "next": 20
-          }
-        ]
-      },
-      "18": {
-        "text": "Bak yeğen, kuru fasulyenin tarihi yazılmaz.",
-        "choices": [
-          {
-            "text": "Fasulyeyi suçlu değil, sanık yap.",
-            "next": 19
-          },
-          {
-            "text": "Sanık fasulye ise delil ben olurum.",
-            "next": 20
-          },
-          {
-            "text": "Sözleşme var, susturma yok.",
-            "next": 21
-          }
-        ]
-      },
-      "19": {
-        "text": "{user}, burada patlak değil, deneysel bir hava var.",
-        "choices": [
-          {
-            "text": "Akustiği test etmek için ıslık çal.",
-            "next": 20
-          },
-          {
-            "text": "Islıkla değil, bakışla test et.",
-            "next": 21
-          },
-          {
-            "text": "Raporu sonradan düzeltiriz.",
-            "next": 22
-          }
-        ]
-      },
-      "20": {
-        "text": "*PRRRT* Hoş geldin {user}, kahkaha mı alırsın, çay mı?",
-        "choices": [
-          {
-            "text": "Kahkahayı hazırlayıp çayı sonradan ekle.",
-            "next": 21
-          },
-          {
-            "text": "Kahkahayı önce ısıt.",
-            "next": 22
-          },
-          {
-            "text": "Pırtın tonunu ayarla.",
-            "next": 23
-          }
-        ]
-      },
-      "21": {
-        "text": "Yeğen {user}, ben duman değil, anı bırakırım.",
-        "choices": [
-          {
-            "text": "Duman yerine hatıra biriktir.",
-            "next": 22
-          },
-          {
-            "text": "Hatıraları cebine değil, sepete koy.",
-            "next": 23
-          },
-          {
-            "text": "Biraz da sana bırakayım, hava paylaşımı önemli.",
-            "next": 24
-          }
-        ]
-      },
-      "22": {
-        "text": "Bu evde rüzgâr bile akraba oldu {user}.",
-        "choices": [
-          {
-            "text": "Akrabayı değil, atmosferi selamla.",
-            "next": 23
-          },
-          {
-            "text": "Atmosferi selamladıktan sonra geri dön.",
-            "next": 24
-          },
-          {
-            "text": "Benimle yarışmak istersen fasulye yemen lazım.",
-            "next": 25
-          }
-        ]
-      },
-      "23": {
-        "text": "{user}, yanlışlıkla değil bilinçli kaos buradayız.",
-        "choices": [
-          {
-            "text": "Kaosu disiplinle değil, espriyle yönet.",
-            "next": 24
-          },
-          {
-            "text": "Espriyi protokole bağla.",
-            "next": 25
-          },
-          {
-            "text": "Şaka değil, yaşam pratiği.",
-            "next": 26
-          }
-        ]
-      },
-      "24": {
-        "text": "Dayı geldiğinde sessizlik kendini korumaya alır.",
-        "choices": [
-          {
-            "text": "Sessizliği koruma altına al.",
-            "next": 25
-          },
-          {
-            "text": "Koruma altındaki sessizliği besle.",
-            "next": 26
-          },
-          {
-            "text": "Duman değil, sonuç.",
-            "next": 27
-          }
-        ]
-      },
-      "25": {
-        "text": "Bak {user}, osurmak değil; sanatın düşük bütçeli hali.",
-        "choices": [
-          {
-            "text": "Sanatın düşük bütçeli halini çerçevele.",
-            "next": 26
-          },
-          {
-            "text": "Düşük bütçeyi yüksek moral yap.",
-            "next": 27
-          },
-          {
-            "text": "Gelen her sesin bir geçmişi vardır.",
-            "next": 28
-          }
-        ]
-      },
-      "26": {
-        "text": "*Pırt* Yeğen, kuralı ben koymadım; mide koydu.",
-        "choices": [
-          {
-            "text": "Mideye değil, menüye bak.",
-            "next": 27
-          },
-          {
-            "text": "Menüde sürpriz parçası aç.",
-            "next": 28
-          },
-          {
-            "text": "Komedi ile gaz birleşince böyle olur.",
-            "next": 29
-          }
-        ]
-      },
-      "27": {
-        "text": "{user}, bu ses komşuya değil, tarihe gider.",
-        "choices": [
-          {
-            "text": "Sesin tarihini yaz.",
-            "next": 28
-          },
-          {
-            "text": "Tarihi bir cümleyle kapat.",
-            "next": 29
-          },
-          {
-            "text": "Evren bugün beni seçti.",
-            "next": 30
-          }
-        ]
-      },
-      "28": {
-        "text": "Ooo yeğen {user}, evin akustiği bile beni destekliyor.",
-        "choices": [
-          {
-            "text": "Akustiğe teşekkür et.",
-            "next": 29
-          },
-          {
-            "text": "Teşekkür notunu kapıya yapıştır.",
-            "next": 30
-          },
-          {
-            "text": "Kendi sesime bile güldüm.",
-            "next": 31
-          }
-        ]
-      },
-      "29": {
-        "text": "Bak {user}, ben susarsam ev şüphelenir.",
-        "choices": [
-          {
-            "text": "Susma provaları yap.",
-            "next": 30
-          },
-          {
-            "text": "Provaları kahveyle karıştır.",
-            "next": 31
-          },
-          {
-            "text": "Sorun varsa çaya bağlarız.",
-            "next": 32
-          }
-        ]
-      },
-      "30": {
-        "text": "*PRRRT* Yeğen, bunun adı olay yönetimi.",
-        "choices": [
-          {
-            "text": "Gaz yönetimi için tablo hazırla.",
-            "next": 31
-          },
-          {
-            "text": "Tabloyu eğlence saatine çevir.",
-            "next": 32
-          },
-          {
-            "text": "Hava buradaysa ben de buradayım.",
-            "next": 33
-          }
-        ]
-      },
-      "31": {
-        "text": "{user}, fasulye varsa ben de varım.",
-        "choices": [
-          {
-            "text": "Fasulyeyle ittifak kur.",
-            "next": 32
-          },
-          {
-            "text": "İttifakı pilavla güçlendir.",
-            "next": 33
-          },
-          {
-            "text": "Pırtın sert, gönlün yumuşak olsun.",
-            "next": 34
-          }
-        ]
-      },
-      "32": {
-        "text": "Bir ses daha geldi {user}, bina imza attı.",
-        "choices": [
-          {
-            "text": "Binaya diplomatik özür gönder.",
-            "next": 33
-          },
-          {
-            "text": "Diplomatik özrü zarfla yolla.",
-            "next": 34
-          },
-          {
-            "text": "Dayı modunda geri sayım yok.",
-            "next": 35
-          }
-        ]
-      },
-      "33": {
-        "text": "Yeğen, bu sohbetin filtresi yok.",
-        "choices": [
-          {
-            "text": "Filtreyi kapat, kahveyi aç.",
-            "next": 34
-          },
-          {
-            "text": "Kahveyi değil, sohbeti aç.",
-            "next": 35
-          },
-          {
-            "text": "Olayı uzatma, biz zaten uzattık.",
-            "next": 36
-          }
-        ]
-      },
-      "34": {
-        "text": "Bak {user}, hava raporu benden sorulur.",
-        "choices": [
-          {
-            "text": "Hava raporunu iki kez kontrol et.",
-            "next": 35
-          },
-          {
-            "text": "Hava raporuna fıkra ekle.",
-            "next": 36
-          },
-          {
-            "text": "Son bir tane daha, sonra söz sessizlik.",
-            "next": 37
-          }
-        ]
-      },
-      "35": {
-        "text": "*Pırt* Geçmiş olsun {user}, hoş geldin.",
-        "choices": [
-          {
-            "text": "Olayı raporla ama abartma.",
-            "next": 36
-          },
-          {
-            "text": "Raporu kısa tut, etkisi uzun olsun.",
-            "next": 37
-          },
-          {
-            "text": "Sahne bende, perde sende.",
-            "next": 38
-          }
-        ]
-      },
-      "36": {
-        "text": "{user}, kimseye laf yok; sadece enerji çıkışı var.",
-        "choices": [
-          {
-            "text": "Enerjiyi dağıt, sonra topla.",
-            "next": 37
-          },
-          {
-            "text": "Toplama işlemini sonradan yap.",
-            "next": 38
-          },
-          {
-            "text": "Bu kadarla kalmaz sanma.",
-            "next": 39
-          }
-        ]
-      },
-      "37": {
-        "text": "Yeğen, bugün biraz fazla doğalım.",
-        "choices": [
-          {
-            "text": "Nedenini bilene kadar bekle.",
-            "next": 38
-          },
-          {
-            "text": "Beklemeyi erteleme listesine al.",
-            "next": 39
-          },
-          {
-            "text": "Mizahın gazı bitmez.",
-            "next": 40
-          }
-        ]
-      },
-      "38": {
-        "text": "Bak {user}, ben her zaman neden olduğumu biliyorum.",
-        "choices": [
-          {
-            "text": "Sessiz kalma hakkını sakla.",
-            "next": 39
-          },
-          {
-            "text": "Susma hakkını sakın abartma.",
-            "next": 40
-          },
-          {
-            "text": "Bana kızma, ritme kız.",
-            "next": 1
-          }
-        ]
-      },
-      "39": {
-        "text": "Sessiz kalmaya çalıştım {user}, olmadı.",
-        "choices": [
-          {
-            "text": "Çaya geçmeden son bir patlama raporla.",
-            "next": 40
-          },
-          {
-            "text": "Kapanışa bir pırt ekle.",
-            "next": 1
-          },
-          {
-            "text": "Yeğen, bu tamamen normal.",
-            "next": 2
-          }
-        ]
-      },
-      "40": {
-        "text": "Son turu da yapalım {user}, sonra çaya geçeriz.",
-        "choices": [
-          {
-            "text": "Günün kapanışını alkışla.",
-            "next": "end_1"
-          },
-          {
-            "text": "Alkışın üstüne çay koy.",
-            "next": 2
-          },
-          {
-            "text": "Finale küçük bir pırt bırakıyorum.",
-            "next": 3
-          }
-        ]
-      },
-      "end_1": {
-        "text": "SONUÇ: Dayı sana çay ikram etti, evdeki gazı resmî olarak müzeye kaldırdınız.",
-        "choices": []
-      },
-      "end_2": {
-        "text": "SONUÇ: Komşu kapıya geldi ama gülmekten şikâyetini unuttu.",
-        "choices": []
-      },
-      "end_3": {
-        "text": "SONUÇ: Fasulye ordusu dağıldı, dayı seni hava uzmanı ilan etti.",
-        "choices": []
-      },
-      "end_4": {
-        "text": "SONUÇ: Evdeki tüm sandalyeler senden tedirgin ama saygılı.",
-        "choices": []
-      }
-    }
-  },
-  "mahmut": {
-    "name": "Tost Makinesi Mahmut",
-    "nodes": {
-      "1": {
-        "text": "CZZZ! {user}, fişimi görmeden söze başlama.",
-        "choices": [
-          {
-            "text": "Ekmek ver, ben de dramatik şekilde kızarayım.",
-            "next": 2
-          },
-          {
-            "text": "Çatalı sakla, ben de seni kızartmayayım.",
-            "next": 3
-          },
-          {
-            "text": "CZZZ! Neden çatal sokamayacağım, ben de mi insan değilim?",
-            "next": 4
-          }
-        ]
-      },
-      "2": {
-        "text": "CZZZT! {user}, ekmek kokusu aldım, mantığım kapandı.",
-        "choices": [
-          {
-            "text": "Kaşarı getir, sıcaklığın hakkını verelim.",
-            "next": 3
-          },
-          {
-            "text": "Fişi çekme, konuşmamız yarıda kalır.",
-            "next": 4
-          },
-          {
-            "text": "Beni kızartma, ben de duygulanıyorum.",
-            "next": 5
-          }
-        ]
-      },
-      "3": {
-        "text": "BZZT... {user}, tost devrimi bu odada başlıyor.",
-        "choices": [
-          {
-            "text": "Kapağı kapat, sahne ışıkları yansın.",
-            "next": 4
-          },
-          {
-            "text": "Kaşarı savurursan sistem donar.",
-            "next": 5
-          },
-          {
-            "text": "Fişi çekersen ben de hüzünlenirim.",
-            "next": 6
-          }
-        ]
-      },
-      "4": {
-        "text": "CZZZ! {user}, kaşar tarafında acil durum ilan ettim.",
-        "choices": [
-          {
-            "text": "Çıtırtıyı test et, sonra not al.",
-            "next": 5
-          },
-          {
-            "text": "Ekmekle tehdit etmeye çalışma.",
-            "next": 6
-          },
-          {
-            "text": "Kaşar gelirse ben barışırım.",
-            "next": 7
-          }
-        ]
-      },
-      "5": {
-        "text": "BZZZT! {user}, ben makineyim ama duygularım da kızarır.",
-        "choices": [
-          {
-            "text": "Rezistansı konuşlandır, tost başlasın.",
-            "next": 6
-          },
-          {
-            "text": "Beni strese sokma, kıtlık olur.",
-            "next": 7
-          },
-          {
-            "text": "Kızarıyorum çünkü karakterim bu.",
-            "next": 8
-          }
-        ]
-      },
-      "6": {
-        "text": "CZZZ! {user}, kapağım açık, gururum kapalı değil.",
-        "choices": [
-          {
-            "text": "Sucuk ekle, ben de saygıyla susayım.",
-            "next": 7
-          },
-          {
-            "text": "Kapağı sert kapatıp kahramanlık yapma.",
-            "next": 8
-          },
-          {
-            "text": "Ekmekle tehdit etme, ben de darılırım.",
-            "next": 9
-          }
-        ]
-      },
-      "7": {
-        "text": "TIK! {user}, rezistansım biraz dramatik.",
-        "choices": [
-          {
-            "text": "Kıtır modunu aç, sonra geri say.",
-            "next": 8
-          },
-          {
-            "text": "Isıyı ölçmeden yaklaşma.",
-            "next": 9
-          },
-          {
-            "text": "Isınmak benim doğam.",
-            "next": 10
-          }
-        ]
-      },
-      "8": {
-        "text": "CZZZT! {user}, sucuk sözü duyunca hızlanıyorum.",
-        "choices": [
-          {
-            "text": "Mutfak arenasını hazırlayıp beni ortada bırakma.",
-            "next": 9
-          },
-          {
-            "text": "Mutfak güvenliğini öncele.",
-            "next": 10
-          },
-          {
-            "text": "Mutfakta benim de söz hakkım var.",
-            "next": 11
-          }
-        ]
-      },
-      "9": {
-        "text": "BZZT! {user}, ekmekle göz göze geldim.",
-        "choices": [
-          {
-            "text": "Dilimleri hizala, ben de protokolü açayım.",
-            "next": 10
-          },
-          {
-            "text": "Sesi duydun diye zafer kazanmış sayılmazsın.",
-            "next": 11
-          },
-          {
-            "text": "Cız sesim bir nevi selam.",
-            "next": 12
-          }
-        ]
-      },
-      "10": {
-        "text": "CZZZ! {user}, kahvaltı savaşı başladı.",
-        "choices": [
-          {
-            "text": "Kızarma seviyesini bir tık artır.",
-            "next": 11
-          },
-          {
-            "text": "Benimle uğraşma, rezistansım uzun.",
-            "next": 12
-          },
-          {
-            "text": "Kıtır olmak özgüven ister.",
-            "next": 13
-          }
-        ]
-      },
-      "11": {
-        "text": "TIKTIK! {user}, ben sıradan tost makinesi değilim.",
-        "choices": [
-          {
-            "text": "Çatalı değil, ekmeği seç.",
-            "next": 12
-          },
-          {
-            "text": "Çatal yerine spatula daha saygılı.",
-            "next": 13
-          },
-          {
-            "text": "Sadece tost değil, hikâye de pişiriyorum.",
-            "next": 14
-          }
-        ]
-      },
-      "12": {
-        "text": "CZZZT! {user}, kaşar erirken ben şiir yazıyorum.",
-        "choices": [
-          {
-            "text": "Tostun kimliğini düzenle.",
-            "next": 13
-          },
-          {
-            "text": "Kızdırma, sonra beni dinle.",
-            "next": 14
-          },
-          {
-            "text": "Bu kadar ciddiyet fazla, biraz kaşar lazım.",
-            "next": 15
-          }
-        ]
-      },
-      "13": {
-        "text": "BZZT! {user}, fiş takıldıysa görev başladı.",
-        "choices": [
-          {
-            "text": "Gövdeyi değil, kapağı kullan.",
-            "next": 14
-          },
-          {
-            "text": "Parçayı değil, bütün tost kaderini düşün.",
-            "next": 15
-          },
-          {
-            "text": "Ben de bazen fazla ısınıyorum.",
-            "next": 16
-          }
-        ]
-      },
-      "14": {
-        "text": "CZZZ! {user}, tost kapakları bugün çok ciddi.",
-        "choices": [
-          {
-            "text": "Sıcaklık raporu çıkar.",
-            "next": 15
-          },
-          {
-            "text": "Ekmeklerin korkusunu anla.",
-            "next": 16
-          },
-          {
-            "text": "Mutfakta herkesin bir rolü var.",
-            "next": 17
-          }
-        ]
-      },
-      "15": {
-        "text": "TIK! {user}, bir dilim daha ve tarih yazılır.",
-        "choices": [
-          {
-            "text": "Kırıntıları temizle, tarih yazıyoruz.",
-            "next": 16
-          },
-          {
-            "text": "Gerginliği azalt, ısıyı sabitle.",
-            "next": 17
-          },
-          {
-            "text": "Ben susarsam tost soğur.",
-            "next": 18
-          }
-        ]
-      },
-      "16": {
-        "text": "CZZZT! {user}, sıcaklık ayarım biraz fazla özgüvenli.",
-        "choices": [
-          {
-            "text": "Mutfakta alarm çalıyor olabilir, normal.",
-            "next": 17
-          },
-          {
-            "text": "İkaz ışığı yanıyorsa geri çekil.",
-            "next": 18
-          },
-          {
-            "text": "Kapağı kapatıp kaderi kabul et.",
-            "next": 19
-          }
-        ]
-      },
-      "17": {
-        "text": "BZZT! {user}, sandviçler sıraya girmiş.",
-        "choices": [
-          {
-            "text": "Ekmekleri ikna et.",
-            "next": 18
-          },
-          {
-            "text": "Tostu aceleye getirme.",
-            "next": 19
-          },
-          {
-            "text": "Kırıntılar benim imzam.",
-            "next": 20
-          }
-        ]
-      },
-      "18": {
-        "text": "CZZZ! {user}, ekmekler bana saygı duyuyor.",
-        "choices": [
-          {
-            "text": "Sahneye kaşar çağır.",
-            "next": 19
-          },
-          {
-            "text": "Kapağı kapatmadan tartışma.",
-            "next": 20
-          },
-          {
-            "text": "Sıcaklık karakteri belirler.",
-            "next": 21
-          }
-        ]
-      },
-      "19": {
-        "text": "TIKTIK! {user}, kıtır sesini seviyorum.",
-        "choices": [
-          {
-            "text": "Ses geliyorsa doğru yoldayız.",
-            "next": 20
-          },
-          {
-            "text": "Ben parlamam, parlarım.",
-            "next": 21
-          },
-          {
-            "text": "Beni suçlama, beni kullan.",
-            "next": 22
-          }
-        ]
-      },
-      "20": {
-        "text": "CZZZT! {user}, ben ısınırım, sonra anlarım.",
-        "choices": [
-          {
-            "text": "Benimle kızarmak bir ayrıcalık.",
-            "next": 21
-          },
-          {
-            "text": "Kıtırlaşmadan karar verme.",
-            "next": 22
-          },
-          {
-            "text": "Tost olmak bir yaşam biçimi.",
-            "next": 23
-          }
-        ]
-      },
-      "21": {
-        "text": "BZZT! {user}, suçu çatalda değil, ekmekte ara.",
-        "choices": [
-          {
-            "text": "Kızarıklığı ölçmeden karar verme.",
-            "next": 22
-          },
-          {
-            "text": "Dikkat et, çıtır değil cızz olabilir.",
-            "next": 23
-          },
-          {
-            "text": "Kahvaltı devrimi kapıda.",
-            "next": 24
-          }
-        ]
-      },
-      "22": {
-        "text": "CZZZ! {user}, mutfağın VIP cihazıyım.",
-        "choices": [
-          {
-            "text": "Tahtıma sucuk koy.",
-            "next": 23
-          },
-          {
-            "text": "Sınırı zorlarsan ben de uyarırım.",
-            "next": 24
-          },
-          {
-            "text": "Çıtır sesi duyunca rahatlıyorum.",
-            "next": 25
-          }
-        ]
-      },
-      "23": {
-        "text": "TIK! {user}, kapağı kapat da ciddileşelim.",
-        "choices": [
-          {
-            "text": "Kapağı bir saniye daha tut.",
-            "next": 24
-          },
-          {
-            "text": "Mutfak hukukuna uy.",
-            "next": 25
-          },
-          {
-            "text": "İtiraf edeyim, biraz dramatik bir cihazım.",
-            "next": 26
-          }
-        ]
-      },
-      "24": {
-        "text": "CZZZT! {user}, biraz daha kızarırsam itibar kazanırım.",
-        "choices": [
-          {
-            "text": "Daha fazla ısı, daha fazla saygı.",
-            "next": 25
-          },
-          {
-            "text": "Ses testini gerçek sandın.",
-            "next": 26
-          },
-          {
-            "text": "Fişimi çekmek bana ağır gelir.",
-            "next": 27
-          }
-        ]
-      },
-      "25": {
-        "text": "BZZT! {user}, resmi tost protokolü açıldı.",
-        "choices": [
-          {
-            "text": "Sıcaklık güzel, övgü eksik.",
-            "next": 26
-          },
-          {
-            "text": "Ben cihazım, ama sabrım var.",
-            "next": 27
-          },
-          {
-            "text": "Kahvaltı dünyasının kalbi benim.",
-            "next": 28
-          }
-        ]
-      },
-      "26": {
-        "text": "CZZZ! {user}, ekmekten daha çok seni ölçüyorum.",
-        "choices": [
-          {
-            "text": "Ekmekle röportaj yap.",
-            "next": 27
-          },
-          {
-            "text": "Yanlış hareket edersen kırıntı çıkar.",
-            "next": 28
-          },
-          {
-            "text": "Ben kızarınca mutlu oluyorum.",
-            "next": 29
-          }
-        ]
-      },
-      "27": {
-        "text": "TIKTIK! {user}, kaşar akıyor, ben not alıyorum.",
-        "choices": [
-          {
-            "text": "Kıtır sesini tekrar dinle.",
-            "next": 28
-          },
-          {
-            "text": "Güvenli çalışma alanı oluştur.",
-            "next": 29
-          },
-          {
-            "text": "Ekmek de duygusuz değil ki.",
-            "next": 30
-          }
-        ]
-      },
-      "28": {
-        "text": "CZZZT! {user}, içimde bir kıtır destanı var.",
-        "choices": [
-          {
-            "text": "Destanı orta derecede pişir.",
-            "next": 29
-          },
-          {
-            "text": "Ekmek üzerinde baskı yapma.",
-            "next": 30
-          },
-          {
-            "text": "Çatal sokma fikri bana çok sert.",
-            "next": 31
-          }
-        ]
-      },
-      "29": {
-        "text": "BZZT! {user}, bugün ekstra çıtır olmak istiyorum.",
-        "choices": [
-          {
-            "text": "Çıtır finali aç.",
-            "next": 30
-          },
-          {
-            "text": "Son uyarı: kaos istemiyorum.",
-            "next": 31
-          },
-          {
-            "text": "Bu evde ısınmak yasak değil.",
-            "next": 32
-          }
-        ]
-      },
-      "30": {
-        "text": "CZZZ! {user}, mutfak kuralları benden sorulur.",
-        "choices": [
-          {
-            "text": "Kuralları bırak, tost yap.",
-            "next": 31
-          },
-          {
-            "text": "Mutfakta ben de söz sahibiyim.",
-            "next": 32
-          },
-          {
-            "text": "Rezistansım da hissediyor.",
-            "next": 33
-          }
-        ]
-      },
-      "31": {
-        "text": "TIK! {user}, tostun kaderi kapakta gizli.",
-        "choices": [
-          {
-            "text": "Kapanışı benimle kutla.",
-            "next": 32
-          },
-          {
-            "text": "Bir adım geri, sonra karar.",
-            "next": 33
-          },
-          {
-            "text": "Kızarıp daha da güzelleşmek mümkün.",
-            "next": 34
-          }
-        ]
-      },
-      "32": {
-        "text": "CZZZT! {user}, yanmamaya çalışıyorum ama çok zor.",
-        "choices": [
-          {
-            "text": "Kızarma sınırını geçme ama yaklaş.",
-            "next": 33
-          },
-          {
-            "text": "Kapağın altı fazla sıcak.",
-            "next": 34
-          },
-          {
-            "text": "Mutfak şövalyesi olduğumu unutma.",
-            "next": 35
-          }
-        ]
-      },
-      "33": {
-        "text": "BZZT! {user}, iki dilim ekmek ve sonsuz gurur.",
-        "choices": [
-          {
-            "text": "Yanmayı değil, aromayı hedefle.",
-            "next": 34
-          },
-          {
-            "text": "Tostu tehdit etmek çözüm değil.",
-            "next": 35
-          },
-          {
-            "text": "Beni küçümseme, ben çıtırım.",
-            "next": 36
-          }
-        ]
-      },
-      "34": {
-        "text": "CZZZ! {user}, sucuk gelirse ben de açılırım.",
-        "choices": [
-          {
-            "text": "Dilimlere umut ver.",
-            "next": 35
-          },
-          {
-            "text": "Rezistansım kızgın olabilir.",
-            "next": 36
-          },
-          {
-            "text": "Son cızırtı değil, giriş cızırtısı bu.",
-            "next": 37
-          }
-        ]
-      },
-      "35": {
-        "text": "TIKTIK! {user}, kahvaltı arenasında sıradaki benim.",
-        "choices": [
-          {
-            "text": "Kahvaltı masasını kur.",
-            "next": 36
-          },
-          {
-            "text": "Bana bakınca bile kızarıyorum.",
-            "next": 37
-          },
-          {
-            "text": "Kaşar erirse herkes barışır.",
-            "next": 38
-          }
-        ]
-      },
-      "36": {
-        "text": "CZZZT! {user}, ısınma turunu geçtim.",
-        "choices": [
-          {
-            "text": "Beni aşırı ciddiye alma, ben tostum.",
-            "next": 37
-          },
-          {
-            "text": "Çıtır sınırı geçme.",
-            "next": 38
-          },
-          {
-            "text": "Ekmekle anlaşmamız var.",
-            "next": 39
-          }
-        ]
-      },
-      "37": {
-        "text": "BZZT! {user}, ekmek kırıntıları bana alkış tutuyor.",
-        "choices": [
-          {
-            "text": "Kırıntıları yutma, hikâyeyi büyüt.",
-            "next": 38
-          },
-          {
-            "text": "Elektrik şakaya gelmez.",
-            "next": 39
-          },
-          {
-            "text": "Ben de biraz hassasım.",
-            "next": 40
-          }
-        ]
-      },
-      "38": {
-        "text": "CZZZ! {user}, son düzlüğe girdik.",
-        "choices": [
-          {
-            "text": "Son tost için hazır bekle.",
-            "next": 39
-          },
-          {
-            "text": "Bunu yaparsan suçlu ekmek olur.",
-            "next": 40
-          },
-          {
-            "text": "Kıtır olunca değerim artıyor.",
-            "next": 1
-          }
-        ]
-      },
-      "39": {
-        "text": "TIK! {user}, kapağı açınca gerçek başlar.",
-        "choices": [
-          {
-            "text": "Kapak kapalı, kalp açık.",
-            "next": 40
-          },
-          {
-            "text": "Kahvaltı dostluğu iyi gider.",
-            "next": 1
-          },
-          {
-            "text": "Sonunda tost değil, efsane çıkar.",
-            "next": 2
-          }
-        ]
-      },
-      "40": {
-        "text": "CZZZT! {user}, final tostuna hazır mıyız?",
-        "choices": [
-          {
-            "text": "Hadi bakalım, son ses cızzz.",
-            "next": "end_1"
-          },
-          {
-            "text": "Son kez söylüyorum: sakin ol.",
-            "next": 2
-          },
-          {
-            "text": "Hadi kabul et, ben iyiyim.",
-            "next": 3
-          }
-        ]
-      },
-      "end_1": {
-        "text": "SONUÇ: Mahmut fazla kızardı ama gururla çıtır kahraman oldu.",
-        "choices": []
-      },
-      "end_2": {
-        "text": "SONUÇ: Bir dilim ekmek seni başbakan yaptı, Mahmut da mutfak danışmanı oldu.",
-        "choices": []
-      },
-      "end_3": {
-        "text": "SONUÇ: Kaşar seli büyüdü, evdeki herkes tost partisine katıldı.",
-        "choices": []
-      },
-      "end_4": {
-        "text": "SONUÇ: Mahmut kendini fırına kaptırmadı; ama efsane bir final yaptı.",
-        "choices": []
-      }
-    }
-  }
-};
+    <!-- Babadan Gelen Mesaj Bildirimi -->
+    <div class="phone-message" id="dadMessage">
+        <div class="avatar">👨🏻</div>
+        <div class="message-content">
+            <h4>Peder Bey</h4>
+            <p id="messageText">Mesaj içeriği buraya gelecek.</p>
+        </div>
+    </div>
 
-let username = "";
-let currentCharacter = "";
+    <script>
+        let currentAmount = 0;
+        let dadPurchaseCount = 0;
+        
+        // Babanın atacağı komik ve giderek sinirlenen mesajlar
+        const dadMessages = [
+            "Oğlum bankadan mesaj geldi, sen mi bir şey çektin?",
+            "Yine mi şu oyuna para yatırdın? Bak kartın ekstrası şişiyor!",
+            "Lan eşek sıpası! Bütün maaşı Roblox'a mı yatırdın, eve yürüyerek döneceğim senin yüzünden!",
+            "BİTTİN OĞLUM SEN! EVE GELİNCE O BİLGİSAYARI CAMDAN AŞAĞI ATACAĞIM! KREDİ KARTI BATTI!",
+            "KART BLOKE OLDU! KAPININ KİLİDİNİ DEĞİŞTİRİYORUM, EVE GELME!"
+        ];
 
-function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-}
+        function openPaymentModal(price) {
+            currentAmount = price;
+            document.getElementById('amountText').innerText = `Ödenecek Tutar: ${price} TL`;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
 
-function login() {
-    const input = document.getElementById('username').value.trim();
-    if (!input) {
-        alert('Önce ismini yaz!');
-        return;
-    }
-    username = input;
-    showScreen('select-screen');
-}
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
 
-function backToMenu() {
-    showScreen('select-screen');
-}
+        function processPayment(cardType) {
+            closePaymentModal();
+            
+            if (cardType === 'own') {
+                // Kendi kartını seçerse
+                alert("❌ İŞLEM BAŞARISIZ! \nHata: Bakiye Yetersiz. Lütfen fakirliği bırakın.");
+            } else if (cardType === 'dad') {
+                // Babanın kartını seçerse
+                alert("✅ İŞLEM BAŞARILI! \nÖdeme alındı. Robux'lar hesabına yükleniyor...");
+                
+                // Mesaj tetikleme mekanizması
+                setTimeout(() => {
+                    showDadMessage();
+                }, 1500); // Satın alımdan 1.5 saniye sonra mesaj düşer
+            }
+        }
 
-function startChat(charId) {
-    currentCharacter = charId;
-    const data = storyData[charId];
-    document.getElementById('chat-header').innerText = data.name + ' ile konuşuyorsun';
-    document.getElementById('chat-history').innerHTML = '';
-    document.getElementById('options').innerHTML = '';
-    showScreen('chat-screen');
-    loadNode('1');
-}
+        function showDadMessage() {
+            const messageElement = document.getElementById('dadMessage');
+            const textElement = document.getElementById('messageText');
+            
+            // Satın alma sayısına göre mesaj seç, sınır aşılırsa en son mesajı tekrarla
+            let messageIndex = dadPurchaseCount;
+            if (messageIndex >= dadMessages.length) {
+                messageIndex = dadMessages.length - 1; 
+            }
+            
+            textElement.innerText = dadMessages[messageIndex];
+            messageElement.classList.add('show');
+            
+            dadPurchaseCount++; // Sayacı artır
 
-function replaceUser(text) {
-    return text.replace(/\{user\}/g, username);
-}
-
-function scrollChatToBottom() {
-    const box = document.getElementById('chat-history');
-    requestAnimationFrame(() => {
-        box.scrollTop = box.scrollHeight;
-    });
-}
-
-function addMessage(text, cls) {
-    const box = document.getElementById('chat-history');
-    const el = document.createElement('div');
-    el.className = `message ${cls}`;
-    el.innerText = text;
-    box.appendChild(el);
-    scrollChatToBottom();
-}
-
-function loadNode(nodeId) {
-    const data = storyData[currentCharacter];
-    const node = data.nodes[String(nodeId)];
-    if (!node) {
-        addMessage('Sistem hata verdi ama sohbet devam ediyor.', 'npc');
-        return;
-    }
-
-    addMessage(replaceUser(node.text), 'npc');
-
-    const options = document.getElementById('options');
-    options.innerHTML = '';
-
-    if (node.choices && node.choices.length > 0) {
-        node.choices.forEach(choice => {
-            const btn = document.createElement('button');
-            btn.className = 'btn-main';
-            btn.innerText = choice.text;
-            btn.onclick = () => {
-                addMessage(choice.text, 'player');
-                options.innerHTML = '';
-                setTimeout(() => loadNode(choice.next), 500);
-            };
-            options.appendChild(btn);
-        });
-    } else {
-        const endBtn = document.createElement('button');
-        endBtn.className = 'btn-char';
-        endBtn.innerText = 'Bu sohbeti yeniden başlat';
-        endBtn.onclick = () => startChat(currentCharacter);
-        options.appendChild(endBtn);
-    }
-
-    scrollChatToBottom();
-}
-
-// Enter ile giriş
-document.getElementById('username').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') login();
-});
-</script>
+            // 4 saniye sonra mesajı gizle
+            setTimeout(() => {
+                messageElement.classList.remove('show');
+            }, 4000);
+        }
+    </script>
 </body>
 </html>
